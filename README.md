@@ -58,13 +58,11 @@ Untuk eksperimen perbandingan, hasil pengurutan menggunakan arah Ascending agar 
 
 ### 4.2 Searching
 
-Algoritma pencarian yang perlu diimplementasikan sesuai ketentuan pengujian:
+Algoritma pencarian yang diimplementasikan sesuai pembagian kelompok:
 
 | Algoritma | Kondisi Data |
 |---|---|
 | Linear Search | Dapat menggunakan data acak maupun terurut. |
-| Binary Search | Harus menggunakan data terurut Ascending. |
-| Interpolation Search | Harus menggunakan data terurut Ascending. |
 | Fibonacci Search | Harus menggunakan data terurut Ascending. |
 
 Target pencarian harus sama untuk algoritma yang dibandingkan.
@@ -168,8 +166,6 @@ Ketentuan:
 ### Tahap 4 — Implementasi Searching
 
 - [x] Membuat `LinearSearch.java`.
-- [x] Membuat `BinarySearch.java`.
-- [x] Membuat `InterpolationSearch.java`.
 - [x] Membuat `FibonacciSearch.java`.
 - [x] Menambahkan penghitung pemeriksaan nilai terhadap target.
 - [x] Menambahkan pengukuran waktu eksekusi.
@@ -227,8 +223,7 @@ TB/
 ├── graphs/
 │   ├── sorting_comparison.png
 │   ├── sorting_bigo_validation.png
-│   ├── searching_comparison.png
-│   └── searching_detail_fast.png
+│   └── searching_comparison.png
 │
 ├── scripts/
 │   └── generate_analysis_graphs.py
@@ -243,8 +238,6 @@ TB/
     ├── InsertionSort.java
     ├── MergeSort.java
     ├── LinearSearch.java
-    ├── BinarySearch.java
-    ├── InterpolationSearch.java
     ├── FibonacciSearch.java
     ├── Experiment.java
     ├── SearchingExperiment.java
@@ -269,10 +262,8 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 | Experiment.java | Selesai dan sudah dijalankan ulang |
 | Hasil eksperimen sorting | Selesai dan sudah divalidasi (24 skenario di `results/sorting_results.csv`) |
 | Linear Search | Implementasi dan pengujian selesai |
-| Binary Search | Implementasi dan pengujian selesai |
-| Interpolation Search | Implementasi dan pengujian selesai |
 | Fibonacci Search | Implementasi dan pengujian selesai |
-| Eksperimen searching | Selesai dan sudah dijalankan (64 skenario di `results/searching_results.csv`) |
+| Eksperimen searching | Selesai dan sudah dijalankan (32 skenario di `results/searching_results.csv`) |
 | Grafik dan analisis | Selesai (`graphs/*.png`, `scripts/generate_analysis_graphs.py`, `laporan/analisis_eksperimen.md`) |
 | Laporan akhir | Belum dikerjakan |
 

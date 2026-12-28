@@ -95,6 +95,9 @@ public class Main {
         System.out.println("================================");
         System.out.println("Algoritma : " + namaAlgoritma);
         System.out.println("Urutan    : " + (ascending ? "Ascending (ASC)" : "Descending (DESC)"));
+        System.out.println("\nSebelum Sorting:");
+        printData(originalData);
+        System.out.println("\nSesudah Sorting:");
         printData(sortedData);
         System.out.println("\nJumlah perbandingan: " + comparisons);
         System.out.println("Waktu eksekusi: " + executionTime + " ns");
@@ -104,14 +107,12 @@ public class Main {
     private static void jalankanSearching(Scanner scanner, int[] originalData) {
         System.out.println("\n=== PILIH ALGORITMA SEARCHING ===");
         System.out.println("1. Linear Search (Data Asli)");
-        System.out.println("2. Binary Search (Data Terurut ASC)");
-        System.out.println("3. Interpolation Search (Data Terurut ASC)");
-        System.out.println("4. Fibonacci Search (Data Terurut ASC)");
-        System.out.print("Masukkan pilihan (1-4): ");
+        System.out.println("2. Fibonacci Search (Data Terurut ASC)");
+        System.out.print("Masukkan pilihan (1/2): ");
 
         int pilihanAlgo = scanner.nextInt();
 
-        if (pilihanAlgo < 1 || pilihanAlgo > 4) {
+        if (pilihanAlgo != 1 && pilihanAlgo != 2) {
             System.out.println("Pilihan algoritma tidak valid.");
             return;
         }
@@ -119,9 +120,9 @@ public class Main {
         System.out.print("Masukkan nilai total_harga yang dicari: ");
         int target = scanner.nextInt();
 
-        // Siapkan data terurut ASC di luar pengukuran waktu untuk algoritma terurut
+        // Siapkan data terurut ASC di luar pengukuran waktu untuk Fibonacci Search
         int[] dataUntukCari = originalData;
-        if (pilihanAlgo != 1) {
+        if (pilihanAlgo == 2) {
             dataUntukCari = MergeSort.sort(originalData, true).sortedData;
         }
 
@@ -135,16 +136,6 @@ public class Main {
             indexDitemukan = result.index;
             comparisons = result.comparisons;
             namaAlgoritma = "Linear Search";
-        } else if (pilihanAlgo == 2) {
-            BinarySearch.SearchResult result = BinarySearch.search(dataUntukCari, target);
-            indexDitemukan = result.index;
-            comparisons = result.comparisons;
-            namaAlgoritma = "Binary Search";
-        } else if (pilihanAlgo == 3) {
-            InterpolationSearch.SearchResult result = InterpolationSearch.search(dataUntukCari, target);
-            indexDitemukan = result.index;
-            comparisons = result.comparisons;
-            namaAlgoritma = "Interpolation Search";
         } else {
             FibonacciSearch.SearchResult result = FibonacciSearch.search(dataUntukCari, target);
             indexDitemukan = result.index;

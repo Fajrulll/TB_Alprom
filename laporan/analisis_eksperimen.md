@@ -1,11 +1,11 @@
 # Analisis dan Visualisasi Hasil Eksperimen (Tahap 6)
 
-Dokumen ini menyajikan analisis perbandingan kinerja algoritma **Sorting** (Insertion Sort & Merge Sort) dan **Searching** (Linear, Binary, Interpolation, & Fibonacci Search) berdasarkan hasil pengujian aktual pada studi kasus **Reservasi Hotel** (atribut `total_harga`).
+Dokumen ini menyajikan analisis perbandingan kinerja algoritma **Sorting** (Insertion Sort & Merge Sort) dan **Searching** (Linear Search & Fibonacci Search) berdasarkan hasil pengujian aktual pada studi kasus **Reservasi Hotel** (atribut `total_harga`).
 
 Sumber data:
 - Dataset: [`results/reservasi_hotel_10000.csv`](../results/reservasi_hotel_10000.csv) (10.000 data, rentang aktual Rp200.046–Rp4.999.531, rata-rata Rp2.604.560,43, simpangan baku Rp1.378.771,80, median Rp2.594.570,50, nilai unik 9.984)
 - Hasil Sorting: [`results/sorting_results.csv`](../results/sorting_results.csv) (24 skenario)
-- Hasil Searching: [`results/searching_results.csv`](../results/searching_results.csv) (64 skenario)
+- Hasil Searching: [`results/searching_results.csv`](../results/searching_results.csv) (32 skenario)
 - Skrip visualisasi: [`scripts/generate_analysis_graphs.py`](../scripts/generate_analysis_graphs.py)
 
 ---
@@ -78,55 +78,45 @@ Seluruh eksperimen dijalankan menggunakan Java (`Experiment.java` dan `Searching
 
 ![Perbandingan Kinerja Algoritma Searching](../graphs/searching_comparison.png)
 
-![Detail Perbandingan Searching Cepat](../graphs/searching_detail_fast.png)
-
 ### 3.2 Tabel Ringkasan Hasil Eksperimen Searching ($n = 10.000$)
 
-| Posisi Target | Target | Indeks | Linear Search (ns / periksa) | Binary Search (ns / periksa) | Interpolation Search (ns / periksa) | Fibonacci Search (ns / periksa) |
-|---|---:|---:|---:|---:|---:|---:|
-| Awal | 200.046 | 0 | **100** / **1** | 680 / 13 | 260 / **1** | 1.260 / 10 |
-| Tengah | 2.594.642 | 5.000 | 11.180 / 5.001 | 740 / 13 | **600** / **4** | 1.780 / 14 |
-| Akhir | 4.999.531 | 9.999 | 19.880 / 10.000 | 860 / 14 | **280** / **1** | 1.440 / 6 |
-| Tidak ditemukan | 9.999.999 | -1 | 18.300 / 10.000 | 800 / 14 | **260** / **0** | 2.460 / 19 |
+| Posisi Target | Target | Indeks | Linear Search (ns / periksa) | Fibonacci Search (ns / periksa) |
+|---|---:|---:|---:|---:|
+| Awal | 200.046 | 0 | **300** / **1** | 5.300 / 10 |
+| Tengah | 2.594.642 | 5.000 | 43.900 / 5.001 | **1.400** / **14** |
+| Akhir | 4.999.531 | 9.999 | 20.720 / 10.000 | **1.840** / **6** |
+| Tidak ditemukan | 9.999.999 | -1 | 22.860 / 10.000 | **1.840** / **19** |
 
 ### 3.3 Perbandingan Jumlah Pemeriksaan (Seluruh Ukuran Data)
 
-| Ukuran ($n$) | Posisi | Linear | Binary | Interpolation | Fibonacci | $\lceil \log_2(n+1) \rceil$ |
-|---:|---|---:|---:|---:|---:|---:|
-| 100 | Awal | 1 | 6 | 1 | 5 | 7 |
-| 100 | Tengah | 51 | 6 | 3 | 8 | 7 |
-| 100 | Akhir | 100 | 7 | 1 | 3 | 7 |
-| 100 | Tidak ditemukan | 100 | 7 | 0 | 10 | 7 |
-| 1.000 | Awal | 1 | 9 | 1 | 8 | 10 |
-| 1.000 | Tengah | 501 | 9 | 4 | 10 | 10 |
-| 1.000 | Akhir | 1.000 | 10 | 1 | 3 | 10 |
-| 1.000 | Tidak ditemukan | 1.000 | 10 | 0 | 15 | 10 |
-| 5.000 | Awal | 1 | 12 | 1 | 9 | 13 |
-| 5.000 | Tengah | 2.501 | 12 | 3 | 13 | 13 |
-| 5.000 | Akhir | 5.000 | 13 | 1 | 3 | 13 |
-| 5.000 | Tidak ditemukan | 5.000 | 13 | 0 | 18 | 13 |
-| 10.000 | Awal | 1 | 13 | 1 | 10 | 14 |
-| 10.000 | Tengah | 5.001 | 13 | 4 | 14 | 14 |
-| 10.000 | Akhir | 10.000 | 14 | 1 | 6 | 14 |
-| 10.000 | Tidak ditemukan | 10.000 | 14 | 0 | 19 | 14 |
+| Ukuran ($n$) | Posisi | Linear Search | Fibonacci Search |
+|---:|---|---:|---:|
+| 100 | Awal | 1 | 5 |
+| 100 | Tengah | 51 | 8 |
+| 100 | Akhir | 100 | 3 |
+| 100 | Tidak ditemukan | 100 | 10 |
+| 1.000 | Awal | 1 | 8 |
+| 1.000 | Tengah | 501 | 10 |
+| 1.000 | Akhir | 1.000 | 3 |
+| 1.000 | Tidak ditemukan | 1.000 | 15 |
+| 5.000 | Awal | 1 | 9 |
+| 5.000 | Tengah | 2.501 | 13 |
+| 5.000 | Akhir | 5.000 | 3 |
+| 5.000 | Tidak ditemukan | 5.000 | 18 |
+| 10.000 | Awal | 1 | 10 |
+| 10.000 | Tengah | 5.001 | 14 |
+| 10.000 | Akhir | 10.000 | 6 |
+| 10.000 | Tidak ditemukan | 10.000 | 19 |
 
 ### 3.4 Perbandingan Waktu Eksekusi, Pengaruh Ukuran Data, & Posisi Target
 
 1. **Linear Search:**
-   - Sangat bergantung pada posisi target: **paling cepat di posisi Awal** (1 pemeriksaan, 100 ns pada $n=10.000$), namun meningkat secara linear untuk Tengah (`n/2 + 1` pemeriksaan) dan Akhir / Tidak ditemukan (`n` pemeriksaan).
+   - Sangat bergantung pada posisi target: **paling cepat di posisi Awal** (1 pemeriksaan, 300 ns pada $n=10.000$), namun meningkat secara linear untuk Tengah (`n/2 + 1` pemeriksaan) dan Akhir / Tidak ditemukan (`n` pemeriksaan).
    - Pertumbuhan dari $n=100$ ke $n=10.000$ ($100\times$) meningkatkan pemeriksaan tepat $100\times$ (`100 → 10.000`).
-2. **Binary Search:**
-   - Sangat konsisten terhadap posisi target maupun ukuran data. Jumlah pemeriksaan maksimum tepat mengikuti $\lceil \log_2(n+1) \rceil$ (`7`, `10`, `13`, `14`).
-   - Pada $n=10.000$, waktu eksekusi berada di rentang stabil **680–860 ns** untuk semua posisi target.
-3. **Interpolation Search:**
-   - Menjadi algoritma **paling efisien secara keseluruhan pada dataset ini** karena nilai `total_harga` tersebar hampir seragam (uniform) di rentang Rp200.000–Rp5.000.000 (rata-rata aktual Rp2.604.560,43 ≈ nilai tengah teoretis Rp2.600.000).
-   - Untuk target **Awal** dan **Akhir**, rumus interpolasi langsung menebak indeks `0` dan `n-1` sehingga hanya butuh **1 pemeriksaan**.
-   - Untuk target **Tengah**, hanya butuh **3–4 pemeriksaan** (sangat dekat dengan nilai $\log_2(\log_2 n)$: `2,73` untuk $n=100$ hingga `3,73` untuk $n=10.000$).
-   - Untuk target **Tidak ditemukan** (`9.999.999`), jumlah pemeriksaan tercatat **0** karena kondisi guard `while (low <= high && target >= sortedData[low] && target <= sortedData[high])` di `InterpolationSearch.java` langsung menolak target yang berada di luar rentang `[min, max]` sebelum memasuki badan loop.
-4. **Fibonacci Search:**
-   - Menunjukkan pertumbuhan logaritmik yang konsisten, namun jumlah pemeriksaannya untuk target Tengah/Tidak ditemukan sedikit lebih tinggi dibandingkan Binary Search (pada $n=10.000$: **19 vs 14** untuk Tidak ditemukan) karena pembagian rentangnya tidak simetris (~61,8% vs ~38,2%), sehingga cabang yang lebih besar membutuhkan iterasi tambahan.
-   - Sebaliknya, pada target **Akhir** (`n=100..5.000`: **3 pemeriksaan**) dan **Awal** (`n=10.000`: **10 pemeriksaan**), sifat asimetri rasio Fibonacci justru menguntungkan dibanding Binary Search (`14` dan `13`).
-   - Dari sisi waktu eksekusi, Fibonacci Search cenderung sedikit lebih lambat dari Binary Search (1.260–2.460 ns pada $n=10.000$) karena pembaruan variabel Fibonacci dan operasi `Math.min` pada tiap iterasi.
+2. **Fibonacci Search:**
+   - Menunjukkan pertumbuhan logaritmik $O(\log n)$ yang sangat efisien dan stabil terhadap ukuran data.
+   - Pada $n=10.000$, jumlah pemeriksaan tetap sangat kecil: **10** (Awal), **14** (Tengah), **6** (Akhir), dan **19** (Tidak ditemukan).
+   - Untuk target **Tengah**, **Akhir**, dan **Tidak ditemukan**, Fibonacci Search jauh mengungguli Linear Search baik dari jumlah pemeriksaan maupun waktu eksekusi (`1.400–1.840 ns` vs `20.720–43.900 ns` pada $n=10.000$).
 
 ---
 
@@ -137,12 +127,7 @@ Seluruh eksperimen dijalankan menggunakan Java (`Experiment.java` dan `Searching
 | **Insertion Sort** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ *(implementasi menyalin array: $O(n)$)* | Ascending tepat $n-1$ perbandingan (`99`–`9.999`); Descending tepat $n(n-1)/2$ (`4.950`–`49.995.000`); Random ≈ $\frac{n^2}{4}$ (`25,38 juta` pada $n=10.000$). |
 | **Merge Sort** | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | $O(n)$ | Pada semua kondisi, perbandingan tumbuh selaras $n \log_2 n$ (`13,1×`–`13,8×` saat $n$ naik $10\times$, teori `13,33×`). |
 | **Linear Search** | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ | Awal = `1` pemeriksaan; Tengah = `n/2 + 1`; Akhir & Tidak ditemukan = `n`. |
-| **Binary Search** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$ | Maksimum pemeriksaan tepat $\lceil \log_2(n+1) \rceil$ (`7, 10, 13, 14`). |
-| **Interpolation Search** | $O(1)$ | $O(\log \log n)$* | $O(n)$** | $O(1)$ | Data seragam menghasilkan `1`–`4` pemeriksaan; target di luar `[min, max]` langsung berhenti (`0` pemeriksaan). |
 | **Fibonacci Search** | $O(1)$ | $O(\log n)$ | $O(\log n)$ | $O(1)$ | Pertumbuhan logaritmik (`10, 15, 18, 19` untuk kasus tidak ditemukan). |
-
-*\*Berlaku untuk data terdistribusi seragam (uniform).*  
-*\*\*Terjadi apabila distribusi data sangat miring (skewed).*
 
 ---
 
@@ -150,10 +135,9 @@ Seluruh eksperimen dijalankan menggunakan Java (`Experiment.java` dan `Searching
 
 Berbeda dengan **jumlah perbandingan/pemeriksaan** yang bersifat deterministik dan mengikuti teori secara eksak, **waktu eksekusi dalam nanodetik/milidetik pada JVM** dipengaruhi oleh optimasi *Just-In-Time (JIT) HotSpot*, *garbage collection*, manajemen *cache* CPU, serta penjadwalan OS. Beberapa anomali nyata pada data hasil eksperimen:
 
-1. **Insertion Sort Ascending `n=5.000` (11.040 ns) lebih cepat daripada `n=1.000` (48.720 ns)** dan **Linear Search Akhir `n=5.000` (127.920 ns) lebih lambat daripada `n=10.000` (19.880 ns)**: disebabkan oleh *overhead* kompilasi JIT saat *benchmark* berlangsung dengan hanya 1 kali pemanasan dan 5 pengulangan.
+1. **Insertion Sort Ascending `n=5.000` (11.040 ns) lebih cepat daripada `n=1.000` (48.720 ns)** dan **Linear Search Akhir `n=5.000` (131.120 ns) lebih lambat daripada `n=10.000` (20.720 ns)**: disebabkan oleh *overhead* kompilasi JIT saat *benchmark* berlangsung dengan hanya 1 kali pemanasan dan 5 pengulangan.
 2. **Insertion Sort `n=1.000` Descending (574.500 ns) tampak lebih cepat daripada Random (1.641.940 ns)** meski jumlah perbandingannya lebih besar (`499.500` vs `256.457`): selain efek JIT/GC, pola pergeseran elemen yang selalu `true` pada array Descending memudahkan *branch prediction* CPU dibandingkan pola cabang acak (*random branches*) pada kondisi Random.
-3. **Interpolation Search Tengah `n=5.000` melonjak ke 3.780 ns** (bandingkan `n=10.000`: `600 ns`), padahal jumlah pemeriksaannya justru lebih sedikit (`3` vs `4`): ini adalah *spike* penjadwalan OS/JVM sesaat pada 1 dari 5 pengulangan yang memengaruhi nilai rata-rata.
-4. **Interpolation Search Tidak ditemukan = 0 pemeriksaan**: bukan *bug*, melainkan konsekuensi optimasi batas `target >= sortedData[low] && target <= sortedData[high]`. Untuk pengujian kasus terburuk pencarian yang *benar-benar* gagal di dalam rentang data, pada pengembangan lanjutan dapat dipilih target yang tidak ada namun berada di antara `min` dan `max` (misalnya `2594643` bila tidak terdapat pada array).
+3. **Fibonacci Search Awal `n=10.000` melonjak ke 5.300 ns** (bandingkan Tengah `1.400 ns` dan Akhir `1.840 ns`): ini adalah *spike* penjadwalan OS/JVM sesaat pada 1 dari 5 pengulangan yang memengaruhi nilai rata-rata.
 
 > **Catatan Metodologis:** Karena jumlah pengulangan minimal (5×) rentan terhadap *noise* nanodetik JVM, analisis kompleksitas utama sebaiknya bertumpu pada **jumlah perbandingan/pemeriksaan** dan divalidasi silang dengan tren **waktu eksekusi**.
 
@@ -165,7 +149,5 @@ Berbeda dengan **jumlah perbandingan/pemeriksaan** yang bersifat deterministik d
    - **Merge Sort** unggul jauh untuk data berukuran besar dan acak/terbalik (`7,19×` lebih cepat di Random dan `46,04×` lebih cepat di Descending pada $n=10.000$).
    - **Insertion Sort** tetap sangat efektif jika data **sudah hampir/sepenuhnya terurut** (Ascending) karena bekerja dalam kompleksitas linear $O(n)$ dengan *overhead* minimal.
 2. **Untuk Searching (pada data terurut Ascending):**
-   - **Linear Search** hanya praktis jika data sangat kecil atau target berada di awal; tidak efisien untuk dataset besar (`10.000` pemeriksaan di kasus terburuk).
-   - **Interpolation Search** adalah yang terbaik pada dataset harga reservasi hotel ini (`1`–`4` pemeriksaan) karena distribusinya hampir seragam.
-   - **Binary Search** menawarkan keseimbangan paling stabil dan dapat diprediksi (`≤ 14` pemeriksaan pada $n=10.000$) tanpa bergantung pada pola distribusi data.
-   - **Fibonacci Search** memiliki kinerja logaritmik serupa Binary Search namun sedikit lebih tinggi dalam jumlah pemeriksaan kasus terburuk dan sedikit lebih lambat akibat *overhead* perhitungan indeks Fibonacci.
+   - **Linear Search** hanya praktis jika data sangat kecil atau target berada di awal (`1` pemeriksaan); tidak efisien untuk dataset besar (`10.000` pemeriksaan pada kasus Akhir dan Tidak ditemukan).
+   - **Fibonacci Search** unggul jauh pada dataset besar untuk target di Tengah, Akhir, maupun Tidak ditemukan karena bekerja dalam kompleksitas logaritmik $O(\log n)$ (`6`–`19` pemeriksaan pada $n=10.000$).

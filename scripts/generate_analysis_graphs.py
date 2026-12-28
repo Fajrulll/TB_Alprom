@@ -8,7 +8,6 @@ Outputs:
     - graphs/sorting_comparison.png
     - graphs/sorting_bigo_validation.png
     - graphs/searching_comparison.png
-    - graphs/searching_detail_fast.png
 """
 
 from pathlib import Path
@@ -41,20 +40,14 @@ SORT_MARKERS = {
 
 SEARCH_COLORS = {
     "LinearSearch": "#E41A1C",
-    "BinarySearch": "#377EB8",
-    "InterpolationSearch": "#4DAF4A",
     "FibonacciSearch": "#984EA3",
 }
 SEARCH_LABELS = {
     "LinearSearch": "Linear Search",
-    "BinarySearch": "Binary Search",
-    "InterpolationSearch": "Interpolation Search",
     "FibonacciSearch": "Fibonacci Search",
 }
 SEARCH_MARKERS = {
     "LinearSearch": "o",
-    "BinarySearch": "s",
-    "InterpolationSearch": "^",
     "FibonacciSearch": "D",
 }
 
@@ -315,7 +308,7 @@ def plot_sorting_bigo_validation(sort_data: dict) -> None:
 def plot_searching_comparison(search_data: dict) -> None:
     fig, axes = plt.subplots(2, 4, figsize=(17.5, 9.0), sharex=True)
     fig.suptitle(
-        "Perbandingan Kinerja Algoritma Searching: Linear, Binary, Interpolation, & Fibonacci Search\n"
+        "Perbandingan Kinerja Algoritma Searching: Linear Search vs Fibonacci Search\n"
         "(Data Terurut Ascending, Rata-rata 5 Pengulangan — Skala Log / SymLog)",
         fontsize=14,
         fontweight="bold",
@@ -329,7 +322,7 @@ def plot_searching_comparison(search_data: dict) -> None:
         ax_time = axes[0, col]
         ax_comp = axes[1, col]
 
-        for alg in ["LinearSearch", "BinarySearch", "InterpolationSearch", "FibonacciSearch"]:
+        for alg in ["LinearSearch", "FibonacciSearch"]:
             times_ns = [search_data[(alg, pos, s)][0] for s in SIZES]
             comps = [search_data[(alg, pos, s)][1] for s in SIZES]
 
@@ -365,139 +358,14 @@ def plot_searching_comparison(search_data: dict) -> None:
         ax_comp.set_xticks(x_idx)
         ax_comp.set_xticklabels(x_labels)
 
-        if pos == "Tidak ditemukan":
-            ax_comp.annotate(
-                "0 pemeriksaan\n(di luar rentang\nmin–max)",
-                xy=(2, 0.05),
-                xytext=(1.55, 1.55),
-                fontsize=7.1,
-                color=SEARCH_COLORS["InterpolationSearch"],
-                fontweight="bold",
-                ha="center",
-                bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=SEARCH_COLORS["InterpolationSearch"], alpha=0.92, lw=0.7),
-                arrowprops=dict(arrowstyle="->", color=SEARCH_COLORS["InterpolationSearch"], lw=1.0),
-            )
-
         if col == 0:
             ax_time.set_ylabel("Rata-rata Waktu Eksekusi (ns)\n[Skala Log]")
             ax_comp.set_ylabel("Rata-rata Jumlah Pemeriksaan\n[Skala SymLog]")
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.90), ncol=4, fontsize=10)
-    fig.text(
-        0.5,
-        0.012,
-        "Catatan: Interpolation Search menghasilkan 0 pemeriksaan pada target 'Tidak ditemukan' (9.999.999) karena kondisi guard loop "
-        "langsung menolak nilai di luar rentang [min, max].",
-        ha="center",
-        fontsize=8.5,
-        color="#555555",
-        style="italic",
-    )
-    plt.tight_layout(rect=[0, 0.035, 1, 0.875])
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.90), ncol=2, fontsize=10.5)
+    plt.tight_layout(rect=[0, 0.02, 1, 0.875])
     fig.savefig(GRAPHS_DIR / "searching_comparison.png")
-    plt.close(fig)
-
-
-def plot_searching_detail_fast(search_data: dict) -> None:
-    fig, axes = plt.subplots(2, 4, figsize=(17.5, 8.8), sharex=True)
-    fig.suptitle(
-        "Detail Perbandingan Searching Cepat: Binary vs Interpolation vs Fibonacci Search\n"
-        "(Tanpa Linear Search agar Perbedaan Terlihat Jelas — Skala Linear)",
-        fontsize=13.5,
-        fontweight="bold",
-        y=0.98,
-    )
-
-    x_idx = np.arange(len(SIZES))
-    x_labels = [fmt_int_id(s) for s in SIZES]
-    fast_algs = ["BinarySearch", "InterpolationSearch", "FibonacciSearch"]
-
-    for col, pos in enumerate(SEARCH_POSITIONS):
-        ax_time = axes[0, col]
-        ax_comp = axes[1, col]
-
-        for alg in fast_algs:
-            times_ns = [search_data[(alg, pos, s)][0] for s in SIZES]
-            comps = [search_data[(alg, pos, s)][1] for s in SIZES]
-
-            ax_time.plot(
-                x_idx,
-                times_ns,
-                marker=SEARCH_MARKERS[alg],
-                linewidth=2.2,
-                markersize=6.8,
-                color=SEARCH_COLORS[alg],
-                label=SEARCH_LABELS[alg],
-            )
-            ax_comp.plot(
-                x_idx,
-                comps,
-                marker=SEARCH_MARKERS[alg],
-                linewidth=2.2,
-                markersize=6.8,
-                color=SEARCH_COLORS[alg],
-                label=SEARCH_LABELS[alg],
-            )
-
-            for i, c in enumerate(comps):
-                offset_y = 6
-                if alg == "InterpolationSearch":
-                    offset_y = -11 if pos != "Tidak ditemukan" else 6
-                elif alg == "BinarySearch" and pos == "Akhir":
-                    offset_y = 6
-                ax_comp.annotate(
-                    f"{int(round(c))}",
-                    (x_idx[i], c),
-                    textcoords="offset points",
-                    xytext=(0, offset_y),
-                    ha="center",
-                    fontsize=7.6,
-                    color=SEARCH_COLORS[alg],
-                    fontweight="bold",
-                )
-
-        ax_time.set_title(f"Target: {pos}")
-        y_min_t, y_max_t = ax_time.get_ylim()
-        ax_time.set_ylim(0, max(y_max_t * 1.15, 1800))
-        ax_time.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fmt_int_id(v)))
-
-        ax_comp.set_ylim(-2.2, 22.5)
-        ax_comp.set_xlabel("Ukuran Data (n)")
-        ax_comp.set_xticks(x_idx)
-        ax_comp.set_xticklabels(x_labels)
-
-        if pos == "Tengah":
-            ax_time.annotate(
-                "Lonjakan sesaat\n(3.780 ns, efek JVM)",
-                xy=(2, search_data[("InterpolationSearch", "Tengah", 5000)][0]),
-                xytext=(0.82, 3400),
-                fontsize=7.2,
-                color=SEARCH_COLORS["InterpolationSearch"],
-                fontweight="bold",
-                ha="center",
-                bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=SEARCH_COLORS["InterpolationSearch"], alpha=0.92, lw=0.7),
-                arrowprops=dict(arrowstyle="->", color=SEARCH_COLORS["InterpolationSearch"], lw=1.0),
-            )
-
-        if col == 0:
-            ax_time.set_ylabel("Rata-rata Waktu Eksekusi (ns)")
-            ax_comp.set_ylabel("Rata-rata Jumlah Pemeriksaan")
-
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.90), ncol=3, fontsize=10.5)
-    fig.text(
-        0.5,
-        0.012,
-        "Catatan: Jumlah pemeriksaan bersifat deterministik dan konsisten dengan teori. Interpolation Search sangat unggul "
-        "(1–4 pemeriksaan) karena distribusi harga reservasi hotel relatif seragam (Rp200.000–Rp5.000.000).",
-        ha="center",
-        fontsize=8.5,
-        color="#555555",
-        style="italic",
-    )
-    plt.tight_layout(rect=[0, 0.035, 1, 0.875])
-    fig.savefig(GRAPHS_DIR / "searching_detail_fast.png")
     plt.close(fig)
 
 
@@ -511,7 +379,7 @@ def print_summary(sort_data: dict, search_data: dict) -> None:
     print("\n=== RINGKASAN SEARCHING (n=10.000) ===")
     for pos in SEARCH_POSITIONS:
         print(f"  Target: {pos}")
-        for alg in ["LinearSearch", "BinarySearch", "InterpolationSearch", "FibonacciSearch"]:
+        for alg in ["LinearSearch", "FibonacciSearch"]:
             t, c, target, idx = search_data[(alg, pos, 10000)]
             print(f"    {alg:20s} | {t:8.0f} ns | {c:6.1f} pemeriksaan | target={target} | idx={idx}")
 
@@ -526,14 +394,12 @@ def main() -> None:
     plot_sorting_comparison(sort_data)
     plot_sorting_bigo_validation(sort_data)
     plot_searching_comparison(search_data)
-    plot_searching_detail_fast(search_data)
 
     print("Grafik berhasil dibuat di:", GRAPHS_DIR)
     for name in [
         "sorting_comparison.png",
         "sorting_bigo_validation.png",
         "searching_comparison.png",
-        "searching_detail_fast.png",
     ]:
         path = GRAPHS_DIR / name
         print(f"  - {name} ({path.stat().st_size:,} bytes)")

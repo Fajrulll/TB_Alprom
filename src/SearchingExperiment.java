@@ -53,9 +53,7 @@ public class SearchingExperiment {
                     int target = targets[p];
 
                     runScenario(writer, "LinearSearch", size, pos, sortedData, target, 1);
-                    runScenario(writer, "BinarySearch", size, pos, sortedData, target, 2);
-                    runScenario(writer, "InterpolationSearch", size, pos, sortedData, target, 3);
-                    runScenario(writer, "FibonacciSearch", size, pos, sortedData, target, 4);
+                    runScenario(writer, "FibonacciSearch", size, pos, sortedData, target, 2);
                 }
             }
 
@@ -89,18 +87,6 @@ public class SearchingExperiment {
             switch (algorithmChoice) {
                 case 1: {
                     LinearSearch.SearchResult r = LinearSearch.search(sortedData, target);
-                    foundIndex = r.index;
-                    comparisons = r.comparisons;
-                    break;
-                }
-                case 2: {
-                    BinarySearch.SearchResult r = BinarySearch.search(sortedData, target);
-                    foundIndex = r.index;
-                    comparisons = r.comparisons;
-                    break;
-                }
-                case 3: {
-                    InterpolationSearch.SearchResult r = InterpolationSearch.search(sortedData, target);
                     foundIndex = r.index;
                     comparisons = r.comparisons;
                     break;
@@ -140,19 +126,10 @@ public class SearchingExperiment {
     }
 
     private static void executeSearch(int[] data, int target, int algorithmChoice) {
-        switch (algorithmChoice) {
-            case 1:
-                LinearSearch.search(data, target);
-                break;
-            case 2:
-                BinarySearch.search(data, target);
-                break;
-            case 3:
-                InterpolationSearch.search(data, target);
-                break;
-            default:
-                FibonacciSearch.search(data, target);
-                break;
+        if (algorithmChoice == 1) {
+            LinearSearch.search(data, target);
+        } else {
+            FibonacciSearch.search(data, target);
         }
     }
 
