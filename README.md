@@ -190,14 +190,14 @@ Ketentuan:
 
 ### Tahap 6 — Analisis dan Visualisasi
 
-- [ ] Membandingkan waktu eksekusi algoritma sorting.
-- [ ] Membandingkan jumlah perbandingan algoritma sorting.
-- [ ] Membandingkan waktu eksekusi algoritma searching.
-- [ ] Membandingkan jumlah pemeriksaan algoritma searching.
-- [ ] Membuat grafik hasil eksperimen.
-- [ ] Menganalisis pengaruh ukuran data.
-- [ ] Menganalisis pengaruh kondisi awal data.
-- [ ] Menghubungkan hasil eksperimen dengan kompleksitas Big-O.
+- [x] Membandingkan waktu eksekusi algoritma sorting.
+- [x] Membandingkan jumlah perbandingan algoritma sorting.
+- [x] Membandingkan waktu eksekusi algoritma searching.
+- [x] Membandingkan jumlah pemeriksaan algoritma searching.
+- [x] Membuat grafik hasil eksperimen.
+- [x] Menganalisis pengaruh ukuran data.
+- [x] Menganalisis pengaruh kondisi awal data.
+- [x] Menghubungkan hasil eksperimen dengan kompleksitas Big-O.
 
 ### Tahap 7 — Penyusunan Laporan dan Finalisasi
 
@@ -226,15 +226,20 @@ TB/
 │
 ├── graphs/
 │   ├── sorting_comparison.png
-│   └── searching_comparison.png
+│   ├── sorting_bigo_validation.png
+│   ├── searching_comparison.png
+│   └── searching_detail_fast.png
+│
+├── scripts/
+│   └── generate_analysis_graphs.py
 │
 ├── laporan/
+│   ├── analisis_eksperimen.md
 │   └── laporan-proyek.pdf
 │
 └── src/
     ├── DataGenerator.java
     ├── DataHarga.java
-    ├── insertion.java
     ├── InsertionSort.java
     ├── MergeSort.java
     ├── LinearSearch.java
@@ -242,6 +247,7 @@ TB/
     ├── InterpolationSearch.java
     ├── FibonacciSearch.java
     ├── Experiment.java
+    ├── SearchingExperiment.java
     └── Main.java
 ```
 
@@ -249,7 +255,7 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 
 ## 8. Status Pengerjaan Saat Ini
 
-**Tahap terakhir yang dikerjakan: Tahap 5 (Eksperimen Searching).**
+**Tahap terakhir yang dikerjakan: Tahap 6 (Analisis dan Visualisasi).**
 
 | Komponen | Status |
 |---|---|
@@ -267,20 +273,18 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 | Interpolation Search | Implementasi dan pengujian selesai |
 | Fibonacci Search | Implementasi dan pengujian selesai |
 | Eksperimen searching | Selesai dan sudah dijalankan (64 skenario di `results/searching_results.csv`) |
-| Grafik dan analisis | Belum dikerjakan |
+| Grafik dan analisis | Selesai (`graphs/*.png`, `scripts/generate_analysis_graphs.py`, `laporan/analisis_eksperimen.md`) |
 | Laporan akhir | Belum dikerjakan |
 
 ## 9. Prioritas Pengerjaan Berikutnya
 
-Urutan pekerjaan terdekat:
+Urutan pekerjaan terdekat (Tahap 7 — Penyusunan Laporan dan Finalisasi):
 
-1. Menjalankan dan memvalidasi `Experiment.java`.
-2. Memastikan 24 skenario sorting menghasilkan data yang benar.
-3. Memeriksa isi `sorting_results.csv`.
-4. Membuat implementasi algoritma searching.
-5. Membuat eksperimen searching.
-6. Melakukan analisis dan visualisasi.
-7. Menyelesaikan laporan akhir.
+1. Menyusun laporan akhir (`laporan/laporan-proyek.pdf`) berdasarkan hasil dan pembahasan di `laporan/analisis_eksperimen.md`.
+2. Melakukan pengujian akhir program (`Main.java`).
+3. Memeriksa struktur proyek (termasuk meninjau `DataHarga.java` bila tidak lagi diperlukan).
+4. Mengunggah proyek ke GitHub.
+5. Menyiapkan presentasi atau demonstrasi.
 
 ## 10. Catatan Kerja Kelompok
 
