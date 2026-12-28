@@ -160,33 +160,33 @@ Ketentuan:
 - [x] Menentukan minimal lima kali pengulangan.
 - [x] Menentukan format tabel hasil eksperimen.
 - [x] Membuat rancangan `Experiment.java`.
-- [ ] Menguji seluruh 24 skenario eksperimen.
-- [ ] Memvalidasi hasil perbandingan kedua algoritma.
-- [ ] Memastikan hasil eksperimen tersimpan dengan benar.
-- [ ] Memeriksa dan mengolah `sorting_results.csv`.
+- [x] Menguji seluruh 24 skenario eksperimen.
+- [x] Memvalidasi hasil perbandingan kedua algoritma.
+- [x] Memastikan hasil eksperimen tersimpan dengan benar.
+- [x] Memeriksa dan mengolah `sorting_results.csv`.
 
 ### Tahap 4 — Implementasi Searching
 
-- [ ] Membuat `LinearSearch.java`.
-- [ ] Membuat `BinarySearch.java`.
-- [ ] Membuat `InterpolationSearch.java`.
-- [ ] Membuat `FibonacciSearch.java`.
-- [ ] Menambahkan penghitung pemeriksaan nilai terhadap target.
-- [ ] Menambahkan pengukuran waktu eksekusi.
-- [ ] Menguji setiap algoritma secara terpisah.
-- [ ] Mengintegrasikan menu Searching ke `Main.java`.
+- [x] Membuat `LinearSearch.java`.
+- [x] Membuat `BinarySearch.java`.
+- [x] Membuat `InterpolationSearch.java`.
+- [x] Membuat `FibonacciSearch.java`.
+- [x] Menambahkan penghitung pemeriksaan nilai terhadap target.
+- [x] Menambahkan pengukuran waktu eksekusi.
+- [x] Menguji setiap algoritma secara terpisah.
+- [x] Mengintegrasikan menu Searching ke `Main.java`.
 
 ### Tahap 5 — Eksperimen Searching
 
-- [ ] Menentukan target awal.
-- [ ] Menentukan target tengah.
-- [ ] Menentukan target akhir.
-- [ ] Menentukan target yang tidak ditemukan.
-- [ ] Memastikan target identik untuk algoritma yang dibandingkan.
-- [ ] Menguji seluruh kombinasi ukuran dan posisi target.
-- [ ] Melakukan minimal lima pengulangan.
-- [ ] Menghitung rata-rata waktu dan jumlah pemeriksaan.
-- [ ] Menyimpan hasil eksperimen ke CSV.
+- [x] Menentukan target awal.
+- [x] Menentukan target tengah.
+- [x] Menentukan target akhir.
+- [x] Menentukan target yang tidak ditemukan.
+- [x] Memastikan target identik untuk algoritma yang dibandingkan.
+- [x] Menguji seluruh kombinasi ukuran dan posisi target.
+- [x] Melakukan minimal lima pengulangan.
+- [x] Menghitung rata-rata waktu dan jumlah pemeriksaan.
+- [x] Menyimpan hasil eksperimen ke CSV.
 
 ### Tahap 6 — Analisis dan Visualisasi
 
@@ -249,7 +249,7 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 
 ## 8. Status Pengerjaan Saat Ini
 
-**Tahap terakhir yang dikerjakan: Implementasi Sorting dan rancangan eksperimennya.**
+**Tahap terakhir yang dikerjakan: Tahap 5 (Eksperimen Searching).**
 
 | Komponen | Status |
 |---|---|
@@ -258,15 +258,15 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 | Insertion Sort | Implementasi dan pengujian selesai |
 | Merge Sort | Implementasi dan pengujian selesai |
 | Pilihan ASC/DESC | Selesai dan sudah diperiksa |
-| Main.java | Integrasi sorting selesai dan sudah diperiksa |
+| Main.java | Integrasi sorting dan searching selesai |
 | Pengukuran waktu pada Main | Sudah ditambahkan |
-| Experiment.java | Kode rancangan sudah dibuat, belum dikonfirmasi hasil eksekusinya |
-| Hasil eksperimen sorting | Belum divalidasi |
-| Linear Search | Belum dikerjakan |
-| Binary Search | Belum dikerjakan |
-| Interpolation Search | Belum dikerjakan |
-| Fibonacci Search | Belum dikerjakan |
-| Eksperimen searching | Belum dikerjakan |
+| Experiment.java | Selesai dan sudah dijalankan ulang |
+| Hasil eksperimen sorting | Selesai dan sudah divalidasi (24 skenario di `results/sorting_results.csv`) |
+| Linear Search | Implementasi dan pengujian selesai |
+| Binary Search | Implementasi dan pengujian selesai |
+| Interpolation Search | Implementasi dan pengujian selesai |
+| Fibonacci Search | Implementasi dan pengujian selesai |
+| Eksperimen searching | Selesai dan sudah dijalankan (64 skenario di `results/searching_results.csv`) |
 | Grafik dan analisis | Belum dikerjakan |
 | Laporan akhir | Belum dikerjakan |
 

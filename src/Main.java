@@ -17,10 +17,30 @@ public class Main {
         }
 
         System.out.println("================================");
-        System.out.println("   SISTEM SORTING RESERVASI HOTEL");
+        System.out.println("   SISTEM SORTING & SEARCHING");
+        System.out.println("        RESERVASI HOTEL");
         System.out.println("================================");
         System.out.println("Jumlah data: " + originalData.length);
 
+        System.out.println("\n=== PILIH MENU UTAMA ===");
+        System.out.println("1. Sorting");
+        System.out.println("2. Searching");
+        System.out.print("Masukkan pilihan (1/2): ");
+
+        int pilihanMenu = scanner.nextInt();
+
+        if (pilihanMenu == 1) {
+            jalankanSorting(scanner, originalData);
+        } else if (pilihanMenu == 2) {
+            jalankanSearching(scanner, originalData);
+        } else {
+            System.out.println("Pilihan menu tidak valid.");
+        }
+
+        scanner.close();
+    }
+
+    private static void jalankanSorting(Scanner scanner, int[] originalData) {
         System.out.println("\n=== PILIH ALGORITMA SORTING ===");
         System.out.println("1. Insertion Sort");
         System.out.println("2. Merge Sort");
@@ -30,7 +50,6 @@ public class Main {
 
         if (pilihanAlgo != 1 && pilihanAlgo != 2) {
             System.out.println("Pilihan algoritma tidak valid.");
-            scanner.close();
             return;
         }
 
@@ -43,7 +62,6 @@ public class Main {
 
         if (pilihanUrutan != 1 && pilihanUrutan != 2) {
             System.out.println("Pilihan urutan tidak valid.");
-            scanner.close();
             return;
         }
 
@@ -81,8 +99,76 @@ public class Main {
         System.out.println("\nJumlah perbandingan: " + comparisons);
         System.out.println("Waktu eksekusi: " + executionTime + " ns");
         System.out.println("Waktu eksekusi: " + executionTimeMs + " ms");
+    }
 
-        scanner.close();
+    private static void jalankanSearching(Scanner scanner, int[] originalData) {
+        System.out.println("\n=== PILIH ALGORITMA SEARCHING ===");
+        System.out.println("1. Linear Search (Data Asli)");
+        System.out.println("2. Binary Search (Data Terurut ASC)");
+        System.out.println("3. Interpolation Search (Data Terurut ASC)");
+        System.out.println("4. Fibonacci Search (Data Terurut ASC)");
+        System.out.print("Masukkan pilihan (1-4): ");
+
+        int pilihanAlgo = scanner.nextInt();
+
+        if (pilihanAlgo < 1 || pilihanAlgo > 4) {
+            System.out.println("Pilihan algoritma tidak valid.");
+            return;
+        }
+
+        System.out.print("Masukkan nilai total_harga yang dicari: ");
+        int target = scanner.nextInt();
+
+        // Siapkan data terurut ASC di luar pengukuran waktu untuk algoritma terurut
+        int[] dataUntukCari = originalData;
+        if (pilihanAlgo != 1) {
+            dataUntukCari = MergeSort.sort(originalData, true).sortedData;
+        }
+
+        int indexDitemukan = -1;
+        long comparisons = 0;
+        String namaAlgoritma;
+
+        long startTime = System.nanoTime();
+        if (pilihanAlgo == 1) {
+            LinearSearch.SearchResult result = LinearSearch.search(dataUntukCari, target);
+            indexDitemukan = result.index;
+            comparisons = result.comparisons;
+            namaAlgoritma = "Linear Search";
+        } else if (pilihanAlgo == 2) {
+            BinarySearch.SearchResult result = BinarySearch.search(dataUntukCari, target);
+            indexDitemukan = result.index;
+            comparisons = result.comparisons;
+            namaAlgoritma = "Binary Search";
+        } else if (pilihanAlgo == 3) {
+            InterpolationSearch.SearchResult result = InterpolationSearch.search(dataUntukCari, target);
+            indexDitemukan = result.index;
+            comparisons = result.comparisons;
+            namaAlgoritma = "Interpolation Search";
+        } else {
+            FibonacciSearch.SearchResult result = FibonacciSearch.search(dataUntukCari, target);
+            indexDitemukan = result.index;
+            comparisons = result.comparisons;
+            namaAlgoritma = "Fibonacci Search";
+        }
+        long endTime = System.nanoTime();
+
+        long executionTime = endTime - startTime;
+        double executionTimeMs = executionTime / 1_000_000.0;
+
+        System.out.println("\n================================");
+        System.out.println("         HASIL SEARCHING");
+        System.out.println("================================");
+        System.out.println("Algoritma : " + namaAlgoritma);
+        System.out.println("Target    : " + target);
+        if (indexDitemukan != -1) {
+            System.out.println("Status    : Ditemukan pada indeks " + indexDitemukan);
+        } else {
+            System.out.println("Status    : Tidak ditemukan");
+        }
+        System.out.println("Jumlah pemeriksaan: " + comparisons);
+        System.out.println("Waktu eksekusi: " + executionTime + " ns");
+        System.out.println("Waktu eksekusi: " + executionTimeMs + " ms");
     }
 
     // Membaca CSV dan mengambil kolom total_harga

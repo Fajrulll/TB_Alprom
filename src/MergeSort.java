@@ -11,15 +11,15 @@ public class MergeSort {
 
     public static SortResult sort(int[] originalData, boolean ascending){
         int[] data = originalData.clone();
-        long comparisons = 0;
+        long[] comparisons = {0};
         
         if(data.length > 1){
             mergeSort(data,0,data.length-1, ascending,comparisons);
         }
-        return new SortResult(data, comparisons);
+        return new SortResult(data, comparisons[0]);
     }
 
-    private static void mergeSort(int[] data, int left, int right, boolean ascending, long comparisons){
+    private static void mergeSort(int[] data, int left, int right, boolean ascending, long[] comparisons){
         if (left<right){
             int mid=left+(right-left)/2;
             mergeSort(data,left,mid,ascending,comparisons);
@@ -28,7 +28,7 @@ public class MergeSort {
         }
     }
 
-    private static void merge(int[] data, int left, int mid, int right, boolean ascending, long comparisons){
+    private static void merge(int[] data, int left, int mid, int right, boolean ascending, long[] comparisons){
         int n1=mid-left+1; int n2=right-mid;
         int[] leftArray=new int[n1]; int[] rightArray=new int[n2];
 
@@ -40,7 +40,7 @@ public class MergeSort {
         }
         int i=0, j=0, k=left;
         while(i<n1 && j<n2){
-            comparisons++;
+            comparisons[0]++;
             boolean takeLeft;
             if(ascending){
                 takeLeft=leftArray[i]<=rightArray[j];
