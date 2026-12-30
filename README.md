@@ -197,16 +197,18 @@ Ketentuan:
 
 ### Tahap 7 — Penyusunan Laporan dan Finalisasi
 
-- [ ] Menyusun pendahuluan.
-- [ ] Menyusun landasan teori.
-- [ ] Menjelaskan implementasi algoritma.
-- [ ] Menyajikan hasil eksperimen.
-- [ ] Menyusun analisis dan pembahasan.
-- [ ] Menyusun kesimpulan.
-- [ ] Melakukan pengujian akhir program.
-- [ ] Memeriksa struktur proyek.
-- [ ] Mengunggah proyek ke GitHub.
-- [ ] Menyiapkan presentasi atau demonstrasi.
+- [x] Menyusun pendahuluan.
+- [x] Menyusun landasan teori.
+- [x] Menjelaskan implementasi algoritma.
+- [x] Menyajikan hasil eksperimen.
+- [x] Menyusun analisis dan pembahasan.
+- [x] Menyusun kesimpulan.
+- [x] Menyusun draf laporan lengkap (`laporan-proyek.docx`, disimpan terpisah untuk pengumpulan).
+- [x] Melengkapi identitas sampul dan mengekspor laporan akhir ke PDF (pengumpulan terpisah).
+- [x] Melakukan pengujian akhir program.
+- [x] Memeriksa struktur proyek (termasuk meninjau `DataHarga.java`).
+- [x] Memperbarui repositori GitHub dengan laporan akhir.
+- [x] Menyiapkan presentasi atau demonstrasi.
 
 ## 7. Struktur Folder Proyek
 
@@ -221,6 +223,9 @@ TB/
 │   └── searching_results.csv
 │
 ├── graphs/
+│   ├── grafik_skala_linear.png
+│   ├── grafik_skala_logaritmik.png
+│   ├── grafik_bigo_sorting.png
 │   ├── sorting_comparison.png
 │   ├── sorting_bigo_validation.png
 │   └── searching_comparison.png
@@ -229,8 +234,7 @@ TB/
 │   └── generate_analysis_graphs.py
 │
 ├── laporan/
-│   ├── analisis_eksperimen.md
-│   └── laporan-proyek.pdf
+│   └── analisis_eksperimen.md
 │
 └── src/
     ├── DataGenerator.java
@@ -244,11 +248,11 @@ TB/
     └── Main.java
 ```
 
-Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi awal. Keduanya masih perlu ditinjau setelah integrasi program selesai.
+Catatan: `DataHarga.java` merupakan file dari implementasi awal yang belum digunakan oleh modul eksperimen akhir dan masih perlu ditinjau.
 
 ## 8. Status Pengerjaan Saat Ini
 
-**Tahap terakhir yang dikerjakan: Tahap 6 (Analisis dan Visualisasi).**
+**Tahap terakhir yang dikerjakan: Tahap 7 (Penyusunan Laporan dan Finalisasi — selesai).**
 
 | Komponen | Status |
 |---|---|
@@ -265,16 +269,17 @@ Catatan: `DataHarga.java` dan `insertion.java` merupakan file dari implementasi 
 | Fibonacci Search | Implementasi dan pengujian selesai |
 | Eksperimen searching | Selesai dan sudah dijalankan (32 skenario di `results/searching_results.csv`) |
 | Grafik dan analisis | Selesai (`graphs/*.png`, `scripts/generate_analysis_graphs.py`, `laporan/analisis_eksperimen.md`) |
-| Laporan akhir | Belum dikerjakan |
+| Grafik laporan terbaru | Selesai (`graphs/grafik_skala_linear.png`, `graphs/grafik_skala_logaritmik.png`, `graphs/grafik_bigo_sorting.png` dari CSV terbaru) |
+| Laporan akhir | Selesai (disimpan dan dikumpulkan terpisah dari repositori) |
 
 ## 9. Prioritas Pengerjaan Berikutnya
 
-Urutan pekerjaan terdekat (Tahap 7 — Penyusunan Laporan dan Finalisasi):
+Urutan pekerjaan terdekat (finalisasi Tahap 7):
 
-1. Menyusun laporan akhir (`laporan/laporan-proyek.pdf`) berdasarkan hasil dan pembahasan di `laporan/analisis_eksperimen.md`.
+1. Melengkapi identitas sampul & meninjau isi laporan, lalu mengekspornya ke PDF untuk pengumpulan terpisah.
 2. Melakukan pengujian akhir program (`Main.java`).
-3. Memeriksa struktur proyek (termasuk meninjau `DataHarga.java` bila tidak lagi diperlukan).
-4. Mengunggah proyek ke GitHub.
+3. Memeriksa struktur proyek (termasuk meninjau `DataHarga.java` serta menyelaraskan `laporan/analisis_eksperimen.md` bila diperlukan agar waktu *sorting*-nya sama persis dengan `results/sorting_results.csv`).
+4. Memperbarui repositori GitHub (`TB_Alprom`) dengan laporan akhir.
 5. Menyiapkan presentasi atau demonstrasi.
 
 ## 10. Catatan Kerja Kelompok
