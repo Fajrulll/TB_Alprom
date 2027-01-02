@@ -162,5 +162,3 @@ TB/
     └── Main.java
 ```
 
-Catatan: `DataHarga.java` merupakan file dari implementasi awal yang belum digunakan oleh modul eksperimen akhir dan masih perlu ditinjau.
-
